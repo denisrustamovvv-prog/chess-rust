@@ -1,0 +1,9 @@
+version = 1
+board_theme = "classic"
+piece_set = "default"
+show_coordinates = true
+animation_ms = 200
+sound_enabled = true
+sound_volume = 100
+engine_difficulty = "beginner"
+engine_move_time_ms = 700
