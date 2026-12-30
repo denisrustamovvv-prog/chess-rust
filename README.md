@@ -1,12 +1,15 @@
 # Rust Chess Desktop
 
-A cross-platform desktop chess application built with **Rust (Edition 2024)**. It combines a native graphical interface powered by `egui`/`eframe`, chess rules and position handling through `shakmaty`, and optional integration with the Stockfish chess engine through the UCI protocol.
+A desktop chess application for windows built with **Rust (Edition 2024)**. It combines a native graphical interface powered by `egui`/`eframe`, chess rules and position handling through `shakmaty`, and optional integration with the Stockfish chess engine through the UCI protocol.
 
 ## Overview
 
 | Area | Technology / Support |
 |---|---|
-| Platforms | Windows, Linux, |
+| Platforms | Windows |
+| Winedows - tested |
+| Linux - planned, not yet tested |
+| macOS - not supported |
 | Language | Rust (Edition 2024) |
 | Desktop UI | `egui` + `eframe` |
 | Chess rules and positions | `shakmaty` |
