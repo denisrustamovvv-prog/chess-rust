@@ -4,7 +4,7 @@ use std::collections::BTreeMap;
 use std::path::{Path, PathBuf};
 use std::time::{Duration, Instant};
 
-use chess_audio::{AudioController, SoundCatalog, SoundEvent};
+use chess_audio::{AudioController, RodioBackend, SoundCatalog, SoundEvent};
 use chess_core::{Color, Game, GameStatus, Move, Piece, Square};
 use chess_data::{
     AppSettings, GameResult, export_fen, export_pgn, load_or_default_settings, parse_pgn,
@@ -207,7 +207,7 @@ impl ChessApp {
             engine_config.binary_path = path.clone();
         }
         sync_engine_config(&mut engine_config, &settings);
-        let mut audio = AudioController::silent(SoundCatalog::default());
+        let mut audio = AudioController::new(SoundCatalog::default(), Box::new(RodioBackend::new()));
         audio.set_muted(!settings.sound_enabled);
         audio.set_volume(f32::from(settings.sound_volume) / 100.0);
         Self {

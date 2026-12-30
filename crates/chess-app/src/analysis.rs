@@ -650,7 +650,11 @@ impl AnalysisState {
     /// Validates `generation` and target FEN before storing a position analysis.
     pub fn accept_progress(&mut self, generation: u64, entry: PositionAnalysis) -> bool {
         if generation != self.generation {
-            tracing::debug!(generation, expected = self.generation, "ignoring stale analysis generation");
+            tracing::debug!(
+                generation,
+                expected = self.generation,
+                "ignoring stale analysis generation"
+            );
             return false;
         }
         let Some(expected_fen) = self.expected_fens.get(entry.ply) else {
@@ -788,7 +792,13 @@ pub fn show_panel(ui: &mut Ui, state: &mut AnalysisState, total_plies: usize) ->
                 }
             } else {
                 for line in &pos.lines {
-                    let pv_preview: String = line.pv_uci.iter().take(6).cloned().collect::<Vec<_>>().join(" ");
+                    let pv_preview: String = line
+                        .pv_uci
+                        .iter()
+                        .take(6)
+                        .cloned()
+                        .collect::<Vec<_>>()
+                        .join(" ");
                     let depth_text = line
                         .depth
                         .map(|d| format!("d{d} "))
@@ -1013,6 +1023,62 @@ mod tests {
         // Delivering checkmate is always clean.
         assert_eq!(
             classify_move(mate(1), NormalizedEval::default(), Color::White, Some(Color::Black)),
+            MoveClass::Clean
+        );
+    }
+
+    #[test]
+    fn classifies_mate_guard_edge_cases() {
+        let none = NormalizedEval::default();
+        let mate = |m: i32| NormalizedEval {
+            white_cp: None,
+            mate_in_white: Some(m),
+        };
+        let cp = |v: i32| NormalizedEval {
+            white_cp: Some(v),
+            mate_in_white: None,
+        };
+
+        // (None, Some(-3)) -> walked into forced mate -> Blunder.
+        assert_eq!(
+            classify_move(none, mate(-3), Color::White, None),
+            MoveClass::Blunder
+        );
+        // (Some(0), Some(-1)) -> mate-0 into getting mated -> Blunder.
+        assert_eq!(
+            classify_move(mate(0), mate(-1), Color::White, None),
+            MoveClass::Blunder
+        );
+        // (Some(-5), Some(-2)) -> already getting mated and still getting mated -> Clean.
+        assert_eq!(
+            classify_move(mate(-5), mate(-2), Color::White, None),
+            MoveClass::Clean
+        );
+        // (Some(-4), None) -> escaped forced mate -> Clean.
+        assert_eq!(
+            classify_move(mate(-4), none, Color::White, None),
+            MoveClass::Clean
+        );
+        // (Some(-3), Some(0)) -> escaped forced mate to mate(0) -> Clean.
+        assert_eq!(
+            classify_move(mate(-3), mate(0), Color::White, None),
+            MoveClass::Clean
+        );
+        // (None, Some(0)) and (Some(0), None) must NOT fall into negative-mate branches.
+        assert_eq!(
+            classify_move(none, mate(0), Color::White, None),
+            MoveClass::Clean
+        );
+        assert_eq!(
+            classify_move(cp(0), mate(0), Color::White, None),
+            MoveClass::Clean
+        );
+        assert_eq!(
+            classify_move(mate(0), none, Color::White, None),
+            MoveClass::Clean
+        );
+        assert_eq!(
+            classify_move(mate(0), cp(0), Color::White, None),
             MoveClass::Clean
         );
     }
