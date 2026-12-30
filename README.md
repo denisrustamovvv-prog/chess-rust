@@ -6,7 +6,7 @@ A cross-platform desktop chess application built with **Rust (Edition 2024)**. I
 
 | Area | Technology / Support |
 |---|---|
-| Platforms | Windows, Linux, macOS |
+| Platforms | Windows, Linux, |
 | Language | Rust (Edition 2024) |
 | Desktop UI | `egui` + `eframe` |
 | Chess rules and positions | `shakmaty` |
