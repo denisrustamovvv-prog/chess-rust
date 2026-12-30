@@ -7,9 +7,9 @@ A desktop chess application for windows built with **Rust (Edition 2024)**. It c
 | Area | Technology / Support |
 |---|---|
 | Platforms | Windows |
-| Winedows - tested |
-| Linux - planned, not yet tested |
-| macOS - not supported |
+| Winedows | tested |
+| Linux | planned, not yet tested |
+| macOS | not supported |
 | Language | Rust (Edition 2024) |
 | Desktop UI | `egui` + `eframe` |
 | Chess rules and positions | `shakmaty` |
