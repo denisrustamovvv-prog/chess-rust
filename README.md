@@ -151,17 +151,6 @@ The workspace uses the following main crates:
 - **Stockfish (optional):** Required for playing against the engine and using engine analysis. Local two-player games do not require it.
 - **Platform build tools:** Install the standard build tools required by your operating system. On Windows, some test targets may require the MSVC linker and build tools.
 
-### Stockfish configuration
-
-The application can look for a Stockfish executable in the following locations:
-
-1. A directory listed in `PATH`
-2. A path configured through `CHESS_STOCKFISH_PATH`
-3. The local `engines/` directory
-4. Standard installation directories
-
-Stockfish is not included in this repository. See the licensing note below.
-
 ## Build and Run
 
 Run these commands from the workspace root.
