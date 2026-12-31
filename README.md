@@ -205,10 +205,7 @@ The current implementation includes:
 
 ## License
 
-This project is dual-licensed under either of the following licenses, at your option:
-
-- [MIT License](LICENSE-MIT)
-- [Apache License, Version 2.0](LICENSE-APACHE)
+This project is licensed under the **GNU Affero General Public License v3.0 (AGPL-3.0)** — see the (LICENSE) file for details.
 
 ### External Engine Notice: Stockfish
 
@@ -216,7 +213,8 @@ Stockfish is **not bundled with this repository**. It is a separate third-party 
 
 The application launches a Stockfish executable installed by the user as a separate child process and communicates with it through the Universal Chess Interface (UCI) protocol.
 
-Stockfish is not covered by this project's MIT OR Apache-2.0 license. Its own license and any applicable requirements continue to apply. If you redistribute Stockfish or a package containing it, review and comply with the Stockfish distribution terms.
+Stockfish is not covered by this project's AGPL-3.0 license. Its own license and any applicable requirements continue to apply. If you redistribute Stockfish or a package containing it, comply with the Stockfish distribution terms.
+
 
 ---
 
